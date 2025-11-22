@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>University Graduation Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. RESET & LAYOUT --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Use a deeper, richer blue for better contrast */
+        :root {
+            --academic-blue: #00006B; 
+            --light-blue: #000045;
+            --white: #ffffff;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-color: #e0e0e0;
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-sans);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- 2. ANIMATED BACKGROUND WAVES --- */
+        .wave-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(360deg, var(--academic-blue) 10%, var(--light-blue) 100%);
+            overflow: hidden;
+            z-index: 0;
+        }
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 40%;
+            animation: rotate 15s infinite linear;
+            margin-left: -50%;
+            margin-top: -50%;
+        }
+        .wave:nth-child(2) { top: 10%; animation: rotate 20s infinite linear; opacity: 0.1; }
+        .wave:nth-child(3) { top: 20%; animation: rotate 25s infinite linear; opacity: 0.1; }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- 3. MAIN CARD CONTAINER --- */
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 90vh;
+            max-height: 800px; 
+            background-color: var(--academic-blue);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        /* --- 4. THE WHITE DIAGONAL SHAPE --- */
+        .white-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 130%; 
+            height: 75%;
+            background-color: var(--white);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            z-index: 1;
+        }
+
+        /* --- 5. TOP LEFT CONTENT --- */
+        .header-section {
+            position: absolute;
+            top: 4vh; 
+            left: 4vh;
+            z-index: 2;
+            color: var(--academic-blue);
+        }
+        .class-of {
+            font-family: var(--font-serif);
+            font-size: 3.5vh; 
+            line-height: 0.8;
+            text-transform: uppercase;
+        }
+        .year-big {
+            font-family: var(--font-serif);
+            font-size: 13vh; 
+            font-weight: 700;
+            line-height: 0.9;
+            margin-left: -0.5vh;
+        }
+        .grad-invite {
+            font-size: 2.2vh;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid var(--academic-blue);
+            display: inline-block;
+            padding-bottom: 0.5vh;
+            margin-top: 1vh; 
+        }
+
+        /* --- 6. TOP RIGHT CONTENT (Date & Logo) --- */
+        .date-section {
+            position: absolute;
+            top: 13vh; 
+            right: 4vh;
+            z-index: 2;
+            color: var(--white);
+            text-align: right;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+        }
+        .date-number {
+            font-family: var(--font-serif);
+            font-size: 6vh;
+            line-height: 0.8;
+            margin-right: 1vh;
+        }
+        .date-text {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-top: 0.5vh;
+        }
+        .day-name {
+            font-size: 2vh;
+            text-transform: uppercase;
+            font-family: var(--font-serif);
+        }
+        .month-year {
+            font-size: 1.2vh;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: 3.5vh; 
+            right: 4vh;
+            z-index: 2;
+            width: 9vh; 
+            height: 9vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.1); 
+            border-radius: 50%;
+            padding: 0.5vh;
+        }
+        .logo-container img {
+            max-width: 170%;
+            max-height: 170%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+        }
+
+        /* --- 7. CENTER IMAGE --- */
+        .photo-wrapper {
+            position: absolute;
+            top: 40%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30vh;
+            height: 30vh;
+            max-width: 250px; 
+            max-height: 250px;
+            z-index: 10;
+        }
+        .photo-circle {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 6px solid var(--white);
+            overflow: hidden;
+            background: #ccc;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .photo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- 8. COUNTDOWN TIMER BOX --- */
+        .countdown-box {
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            display: flex;
+            gap: 20px; 
+            background: rgba(255, 255, 255, 0.15); 
+            padding: 12px 25px; 
+            border-radius: 15px;
+            border: 0px solid rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .time-unit {
+            text-align: center;
+            color: var(--white);
+        }
+        .time-val {
+            font-family: var(--font-serif);
+            font-size: 3.5vh;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .time-label {
+            font-size: 1.2vh;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9; 
+        }
+        
+        /* --- 9. CONGRATULATIONS BLOCK (Below Countdown) --- */
+        .congrats-block {
+            position: absolute;
+            top: calc(60% + 8vh); /* Adjusted position below countdown */
+            left: 50%;
+            transform: translateX(-50%); /* Center horizontally */
+            z-index: 2;
+            color: var(--white);
+            text-align: center;
+            display: flex;
+            flex-direction: column; 
+            align-items:center; 
+        }
+        .uni-name {
+            font-family: var(--font-serif);
+            font-size: 4vh; 
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: 0.5vh;
+        }
+        .degree-info {
+            font-size: 2.5vh;
+            line-height: 1.1;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 0.5vh;
+            opacity: 0.9;
+        }
+        .congrats {
+            font-size: 1.6vh;
+            margin-top: 1vh;
+            line-height: 1.3;
+            max-width: 80%; 
+            text-align: center;
+        }
+        .graduate-name {
+            font-family: var(--font-serif);
+            font-size: 3.5vh;
+            font-weight: 700;
+            line-height: 1;
+            margin-top: 1vh;
+            margin-bottom: 0.5vh;
+        }
+
+        /* --- 10. BOTTOM LEFT ACTION (JOIN US) --- */
+        .bottom-left-action {
+            position: absolute;
+            bottom: 4vh; 
+            left: 4vh;
+            z-index: 2;
+            color: var(--white);
+            text-align: left;
+        }
+        .seat-res-left {
+            font-size: 1.6vh;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: var(--font-serif);
+            font-weight: 700;
+        }
+
+        /* --- 11. BOTTOM RIGHT ACTION (CONTACTS) --- */
+        .bottom-right-action {
+            position: absolute;
+            bottom: 4vh; 
+            right: 4vh;
+            z-index: 2;
+            color: var(--white);
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .contact-group {
+            display: flex; 
+            align-items: center; 
+            justify-content: flex-end; 
+            gap: 10px;
+        }
+        .call-btn {
+            background-color: var(--white);
+            color: var(--academic-blue);
+            padding: 0.8vh 2vh;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 900;
+            font-size: 1.8vh;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .whatsapp-icon-placeholder { 
+            width: 34px; height: 34px;
+            background-color: #25D366; 
+            border-radius: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-size: 14px;
+        }
+        a.whatsapp-link {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* --- 12. FOOTER --- */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.5vh;
+            color: var(--white);
+            opacity: 0.7;
+            z-index: 10;
+        }
+
+        /* Mobile Adjustment */
+        @media (max-width: 350px) {
+            .year-big { font-size: 10vh; }
+            .uni-name { font-size: 3vh; }
+            .degree-info { font-size: 2vh; }
+            .graduate-name { font-size: 3vh; }
+            .countdown-box { padding: 5px 10px; gap: 5px; }
+            .congrats-block {
+                top: calc(60% + 7vh); 
+            }
+            .bottom-right-action, .bottom-left-action { 
+                bottom: 2vh; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wave-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="card">
+        <div class="white-overlay"></div>
+
+        <div class="logo-container">
+            <img src="logg.jpeg" alt="Kisii University Logo">
+        </div>
+
+        <div class="header-section">
+            <div class="class-of" contenteditable="true">CLASS OF</div>
+            <div class="year-big" contenteditable="true">2021</div>
+            <div class="grad-invite" contenteditable="true">Graduation Invitation</div>
+        </div>
+
+        <div class="date-section">
+            <div class="date-number" contenteditable="true">17</div>
+            <div class="date-text">
+                <div class="day-name" contenteditable="true">WEDNESDAY</div>
+                <div class="month-year" contenteditable="true">DECEMBER 2025</div>
+            </div>
+        </div>
+        
+        <div class="photo-wrapper">
+            <div class="photo-circle" onclick="document.getElementById('fileInput').click()">
+                <img id="preview" src="45.png" alt="Graduate">
+            </div>
+        </div>
+
+        <div class="countdown-box" id="timer">
+            <div class="time-unit">
+                <div class="time-val" id="days">00</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-val" id="hours">00</div>
+                <div class="time-label">Hrs</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-val" id="minutes">00</div>
+                <div class="time-label">Min</div>
+            </div>
+            <div class="time-unit">
+                <div class="time-val" id="seconds">00</div>
+                <div class="time-label">Sec</div>
+            </div>
+        </div>
+
+        <div class="congrats-block">
+<br>
+            <div class="degree-info" contenteditable="true">BSC COMPUTER SCIENCE</div>
+            <div class="graduate-name" contenteditable="true">PETER MAYENDE</div>
+
+            <p class="congrats" contenteditable="true">
+                Congratulations 🎉 Peter Mayende! Your hard work, dedication and consistency have finally paid off. 
+                Wishing you even greater heights ahead ❤️✨
+            </p>
+        </div>
+        
+        <div class="bottom-left-action">
+            <div class="seat-res-left" contenteditable="true">JOIN US ❤️</div>
+        </div>
+
+        <div class="bottom-right-action">
+            <div class="contact-group">
+       
+                
+                <a href="https://wa.me/254758361830" target="_blank" class="whatsapp-link">
+                    <div class="whatsapp-icon-placeholder">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        Designed by <strong>Shadow Mwenyewe</strong>
+    </footer>
+
+    <input type="file" id="fileInput" style="display: none;" onchange="loadImage(event)" accept="image/*">
+
+    <script>
+        // --- Image Upload Logic ---
+        function loadImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const img = document.getElementById('preview');
+                img.src = URL.createObjectURL(file);
+                img.onload = () => URL.revokeObjectURL(img.src);
+            }
+        }
+
+        // --- Automated Countdown Logic ---
+        // Set the date we are counting down to: Dec 17, 2025
+        const countDownDate = new Date("Dec 17, 2025 09:00:00").getTime();
+
+        const x = setInterval(function() {
+            // Get today's date and time
+            const now = new Date().getTime();
+
+            // Find the distance between now and the count down date
+            const distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Display the result in the elements
+            document.getElementById("days").innerHTML = days;
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("timer").innerHTML = "<div class='time-val' style='font-size:2vh'>CONGRATULATIONS!</div>";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
